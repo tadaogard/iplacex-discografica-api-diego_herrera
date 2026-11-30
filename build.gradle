@@ -1,0 +1,29 @@
+plugins {
+    id 'org.springframework.boot' version '3.4.0'
+    id 'java'
+    id 'war'
+}
+
+group = 'org.iplacex.proyectos'
+version = '1'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation platform('org.springframework.boot:spring-boot-dependencies:3.4.0')
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-data-mongodb'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+bootWar {
+    mainClass = 'org.iplacex.proyectos.discografia.DiscografiaApplication'
+}
