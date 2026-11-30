@@ -11,7 +11,7 @@ COPY src ./src
 RUN gradle bootWar --no-daemon -x test
 
 # Stage 2: Ejecución con OpenJDK 17
-FROM openjdk:17-jdk-slim
+FROM eclipse-temurin:17-jre
 WORKDIR /app
 
 # Copiar el archivo discografia-1.war generado en el Stage 1
